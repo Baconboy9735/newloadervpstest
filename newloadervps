@@ -130,9 +130,9 @@ local defaults = {
         Boosts = {
             Enabled = true,          -- Master toggle for the automatic boost system.
             Gold = true,             -- Enables automatic Gold boost handling.
-            Luck = true,             -- Buy 2h Luck with Pumpkins only; never spend Gems.
+            Luck = true,             -- Buy 2h Luck with Canes only; never spend Gems.
             XP = true,               -- Buy 2h XP only below max level.
-            PreferPumpkins = true,   -- Prefer verified Pumpkins boost offers, then Gems if unaffordable.
+            PreferCanes = true,   -- Prefer verified Canes boost offers, then Gems if unaffordable.
             InventoryPotions = true, -- Use owned Gold/Luck/XP potions before buying.
             Delay = 1,               -- Seconds between automatic boost checks.
 
@@ -3580,9 +3580,9 @@ if IsLobbyLobby() then
                     end
                 end
             end
-            if kind=="Luck"then return find("2_Boosts","Pumpkins")end
-            if not CONFIG.Lobby.Boosts or CONFIG.Lobby.Boosts.PreferPumpkins~=false then
-                local event=find("2_Boosts","Pumpkins")
+            if kind=="Luck"then return find("2_Boosts","Canes")end
+            if not CONFIG.Lobby.Boosts or CONFIG.Lobby.Boosts.PreferCanes~=false then
+                local event=find("2_Boosts","Canes")
                 if event then return event end
             end
             return find("1_Boosts","Gems")
